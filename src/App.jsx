@@ -17,7 +17,7 @@ const LOGO_URL = "https://raw.githubusercontent.com/iswarrenvalaydon/paving-maur
 
 // ── Raw Material Thresholds (tons) ──
 const RM_ALERTS = {
-  OPC: 3,
+  OPC: 5,
   RS04: 10,
   AGG38: 5,
   PCE: 1,
@@ -404,6 +404,23 @@ function App() {
                   </div>
                 );
               })}
+            </>
+          )}
+
+          {/* Cement left (always visible for the boss) */}
+          {card(
+            <>
+              {sectionTitle("🧱", "Cement in the silo")}
+              {(() => {
+                const t = (currentRM.OPC || 0) / 1000;
+                const low = t <= RM_ALERTS.OPC;
+                return (
+                  <div style={{ background: low ? LIGHT_RED : "#eef7ee", border: `1px solid ${low ? RED : "#4a9a4a"}`, borderRadius: 8, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontWeight: 700, fontSize: 22, color: low ? RED : "#2d6a2d" }}>{Math.max(0, t).toFixed(1)} t left</span>
+                    <span style={{ fontSize: 13, color: low ? RED : "#2d6a2d" }}>{low ? `⚠️ Order more (warning at ${RM_ALERTS.OPC} t)` : `OK — warning at ${RM_ALERTS.OPC} t`}</span>
+                  </div>
+                );
+              })()}
             </>
           )}
 
