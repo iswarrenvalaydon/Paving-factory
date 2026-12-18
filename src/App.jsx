@@ -138,6 +138,7 @@ function App() {
   const [salesLog, setSalesLog] = useState([]);
   const [rmStock, setRmStock] = useState({});
   const [rmPurchases, setRmPurchases] = useState([]);
+  const [rmCounts, setRmCounts] = useState([]); // physical counts: from then on only newer entries are added/subtracted
   const [expenses, setExpenses] = useState([]);
   const [incomes, setIncomes] = useState([]);
   const [breakdowns, setBreakdowns] = useState([]); // reported by WhatsApp (Hey Paving)
@@ -156,6 +157,7 @@ function App() {
       else if (row.key === "salesLog") setSalesLog(val);
       else if (row.key === "rmStock") setRmStock(val);
       else if (row.key === "rmPurchases") setRmPurchases(val);
+      else if (row.key === "rmCounts") setRmCounts(Array.isArray(val) ? val : []);
       else if (row.key === "expenses") setExpenses(val);
       else if (row.key === "incomes") setIncomes(val);
       else if (row.key === "breakdowns") setBreakdowns(val);
@@ -209,12 +211,17 @@ function App() {
   function getCurrentRM() {
     // Opening (kg) + everything received − what production used (kg per piece × pieces)
     const rm = { ...INIT_RM(), ...rmStock };
-    for (const e of rmPurchases) rm[e.code] = (rm[e.code] || 0) + Number(e.qty || 0);
+    // A physical count (stock-take) replaces the running balance; only entries made after it count.
+    const cnt = {};
+    for (const c of rmCounts) if (!cnt[c.code] || Number(c.id) > Number(cnt[c.code].id)) cnt[c.code] = c;
+    const after = (code, e) => !cnt[code] || Number(e.id || 0) > Number(cnt[code].id);
+    for (const code of Object.keys(cnt)) rm[code] = Number(cnt[code].qty || 0);
+    for (const e of rmPurchases) if (after(e.code, e)) rm[e.code] = (rm[e.code] || 0) + Number(e.qty || 0);
     for (const e of productionLog) {
       const prod = PRODUCTS.find(p => p.code === e.code);
       if (!prod) continue;
       for (const [rmCode, kgPerUnit] of Object.entries(prod.rm)) {
-        rm[rmCode] = (rm[rmCode] || 0) - kgPerUnit * Number(e.qty);
+        if (after(rmCode, e)) rm[rmCode] = (rm[rmCode] || 0) - kgPerUnit * Number(e.qty);
       }
     }
     return rm;
@@ -295,9 +302,9 @@ function App() {
   async function setRMOpening() {
     if (!rmOpeningForm.qty) { notify("Enter quantity", "error"); return; }
     const kgQty = rmOpeningForm.unit === "ton" ? Number(rmOpeningForm.qty) * 1000 : Number(rmOpeningForm.qty);
-    await setIn("rmStock", rmOpeningForm.code, kgQty, setRmStock);
+    await appendTo("rmCounts", { code: rmOpeningForm.code, qty: kgQty, id: Date.now(), date: today() }, setRmCounts);
     setRmOpeningForm({ code: "OPC", qty: "", unit: "ton" });
-    notify(`✅ RM opening stock set!`);
+    notify(`✅ Stock count saved. Balance restarts from this figure.`);
   }
 
   const sel = (val, onChange, options, style = {}) => (
