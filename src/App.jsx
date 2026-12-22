@@ -91,8 +91,8 @@ const PRODUCTS = [
   { code: "PS63RD", name: "Slab 600x300x60 Red", priceEx: 156.52, priceInc: 180.00, rm: { OPC: 2.14, RS04: 17.16, AGG38: 9.42, BFRD: 0.015 } },
   { code: "PS63TC", name: "Slab 600x300x60 Terracota", priceEx: 156.52, priceInc: 180.00, rm: { OPC: 2.14, RS04: 17.16, AGG38: 9.42, BFTC: 0.015 } },
   { code: "KB125LG", name: "Kerb 450x200x125 Light Grey", priceEx: 130.43, priceInc: 150.00, rm: { OPC: 2.23, RS04: 17.88, AGG38: 9.81 } },
-  { code: "EV120", name: "Evergreen 400x400x120 Light Grey", priceEx: 104.35, priceInc: 120.00, rm: { OPC: 9.60, RS04: 19.31, AGG38: 10.60 } },
-  { code: "EV120R", name: "Evergreen 400x400x120 Reject", priceEx: 60.00, priceInc: 69.00, rm: { OPC: 9.60, RS04: 19.31, AGG38: 10.60 } },
+  { code: "EV120", name: "Evergreen 400x400x120 Light Grey", priceEx: 104.35, priceInc: 120.00, rm: { OPC: 3.64, RS04: 19.31, AGG38: 10.60 } },
+  { code: "EV120R", name: "Evergreen 400x400x120 Reject", priceEx: 60.00, priceInc: 69.00, rm: { OPC: 3.64, RS04: 19.31, AGG38: 10.60 } },
 ];
 
 const EXPENSE_CATS = [
