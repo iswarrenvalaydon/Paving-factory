@@ -45,7 +45,7 @@ const RM_NAMES = {
 };
 
 const RM_PRICES = {
-  OPC: 5.04, RS04: 0.76, AGG38: 0.56, PCE: 5.80,
+  OPC: 6.25, RS04: 1.03, AGG38: 0.78, PCE: 5.80,
   BFBL: 115, BFRD: 115, BFTC: 115, BFYL: 115,
   BFBN: 115, BFWH: 230, FIBR: 417,
 };
