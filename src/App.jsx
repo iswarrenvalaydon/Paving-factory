@@ -52,11 +52,11 @@ const RM_PRICES = {
 
 // ── Products ──
 const PRODUCTS = [
-  { code: "PB60LG", name: "Paving Brick 60mm Light Grey", priceEx: 11.74, priceInc: 13.50, rm: { OPC: 0.27, RS04: 1.78, AGG38: 0.67 } },
-  { code: "PB60RD", name: "Paving Brick 60mm Red", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.27, RS04: 1.78, AGG38: 0.67, BFRD: 0.015 } },
-  { code: "PB60TC", name: "Paving Brick 60mm Terracota", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.27, RS04: 1.78, AGG38: 0.67, BFTC: 0.015 } },
-  { code: "PB60DG", name: "Paving Brick 60mm Dark Grey", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.27, RS04: 1.78, AGG38: 0.67, BFBL: 0.3125 } },
-  { code: "PB60BN", name: "Paving Brick 60mm Brown", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.27, RS04: 1.78, AGG38: 0.67, BFBN: 0.015 } },
+  { code: "PB60LG", name: "Paving Brick 60mm Light Grey", priceEx: 11.74, priceInc: 13.50, rm: { OPC: 0.25, RS04: 1.67, AGG38: 0.63 } },
+  { code: "PB60RD", name: "Paving Brick 60mm Red", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.25, RS04: 1.67, AGG38: 0.63, BFRD: 0.015 } },
+  { code: "PB60TC", name: "Paving Brick 60mm Terracota", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.25, RS04: 1.67, AGG38: 0.63, BFTC: 0.015 } },
+  { code: "PB60DG", name: "Paving Brick 60mm Dark Grey", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.25, RS04: 1.67, AGG38: 0.63, BFBL: 0.3125 } },
+  { code: "PB60BN", name: "Paving Brick 60mm Brown", priceEx: 14.35, priceInc: 16.50, rm: { OPC: 0.25, RS04: 1.67, AGG38: 0.63, BFBN: 0.015 } },
   { code: "PB100LG", name: "Paving Brick 100mm Light Grey", priceEx: 15.30, priceInc: 17.60, rm: { OPC: 0.38, RS04: 2.28, AGG38: 1.19 } },
   { code: "PB100RD", name: "Paving Brick 100mm Red", priceEx: 16.50, priceInc: 18.98, rm: { OPC: 0.38, RS04: 2.28, AGG38: 1.19, BFRD: 0.015 } },
   { code: "PB100TC", name: "Paving Brick 100mm Terracota", priceEx: 16.50, priceInc: 18.98, rm: { OPC: 0.38, RS04: 2.28, AGG38: 1.19, BFTC: 0.015 } },
